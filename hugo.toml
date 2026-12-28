@@ -25,9 +25,11 @@ theme = 'PaperMod'
   ShowBreadCrumbs = true
   # 显示RSS按钮
   ShowRssButtonInSectionTermList = true
-  
   # 【修改这里】：将作者信息放在 params 下面
-  
+
+  [params.author]
+    name = "GPEML"
+    email = ""
   
   [params.assets]
     # 禁用指纹识别以便调试（生产环境可以启用）

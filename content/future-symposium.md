@@ -8,8 +8,6 @@ hideMeta = true
 ## Future GPEML Symposia
 We are pleased to announce that:
 
-- **GPEML 2026**, the 2<sup>nd</sup> edition, **Chengdu**, China, is currently being organized. Please visit [GPEML-2026 overview](/2026/) for updates.
-
 - **GPEML 2027**, the 3<sup>rd</sup> edition, **Shenyang**, China, is planned. Details to be announced.
 
 - **GPEML 2028**, the 4<sup>th</sup> edition, **Guangzhou**, China, is planned. Details to be announced.
@@ -19,6 +17,13 @@ We are pleased to announce that:
 - **GPEML 2030**, the 6<sup>th</sup> edition, **Chongqing**, China, is planned. Details to be announced.
 
 ## Past GPEML Symposia
+**GPEML 2026 · Chengdu, China**
+
+- **Dates:** July 24–26, 2026  
+- **Venue:** Wangjiang Hotel, Chengdu  
+- **Materials:** Proceedings, photos, and committee contacts are available on the event microsite.  
+- **Learn more:** [Visit the GPEML 2026 website](/2026/)
+
 **GPEML 2025 · Zhengzhou, China**
 
 - **Dates:** July 10–12, 2025  

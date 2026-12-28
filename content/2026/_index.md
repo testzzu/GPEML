@@ -5,7 +5,7 @@ description = 'Chengdu · July 24–26, 2026'
   image = '/images/hero-banner.jpg'
   title = 'GPEML 2026 · Chengdu'
   subtitle = 'Genetic Programming & Evolutionary Machine Learning Symposium'
-  description = 'July 24–26, 2026 · Huazhi Hotel, Zhengzhou, China'
+  description = 'July 24–26, 2026 · Wangjiang Hotel, Chengdu, China'
 [params]
   customMenu = true
   menuItems = [
