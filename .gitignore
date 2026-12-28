@@ -24,3 +24,6 @@ Thumbs.db
 .env.local
 
 /docs
+
+# Hugo 构建产物(CI 部署时自行构建,不跟踪)
+/public/
