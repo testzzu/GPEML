@@ -8,7 +8,7 @@ hideMeta = true
 ## Future GPEML Symposia
 We are pleased to announce that:
 
-- **GPEML 2027**, the 3<sup>rd</sup> edition, **Shenyang**, China, is planned. Details to be announced.
+- **[GPEML 2027](/2027/)**, the third symposium, is planned for **Shenyang**, China. Dates and venue will be announced on the symposium page.
 
 - **GPEML 2028**, the 4<sup>th</sup> edition, **Guangzhou**, China, is planned. Details to be announced.
 

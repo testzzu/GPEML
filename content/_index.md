@@ -66,13 +66,15 @@ We are pleased to announce that:
 
 <div style="padding-left: 30px;">
 
-- **GPEML 2026**, the 2<sup>nd</sup> edition, is currently being organized. Please visit <a href="/2026/">GPEML-2026 overview</a> for updates.
+- The third symposium, **[GPEML 2027](/2027/)**, is planned for Shenyang, China. Dates and venue will be announced on the symposium page.
 
 </div>
 
 ## Past GPEML Symposia
 
 <div style="padding-left: 30px;">
+
+- **[GPEML 2026](/2026/)**, the second symposium, was held in Chengdu, China, July 24–26, 2026.
 
 - **GPEML 2025**, the 1<sup>st</sup> edition of the symposium series, was held in Zhengzhou, China, July 10–12, 2025. Please visit <a href="/2025/">GPEML-2025 website</a> for more information.
 

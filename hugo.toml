@@ -66,6 +66,12 @@ theme = 'PaperMod'
       url = '/2026/'
       weight = 12
       parent = 'HOME'
+    [[menu.main]]
+      identifier = 'gpeml-2027'
+      name = 'GPEML 2027'
+      url = '/2027/'
+      weight = 13
+      parent = 'HOME'
   [[menu.main]]
     identifier = 'about-gpeml'
     name = 'Steering Committee'
