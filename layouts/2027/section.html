@@ -27,6 +27,10 @@
 <meta name="theme-color" content="#041939">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ if not $isOrg }}
+{{ $overview := resources.Get "2027/overview.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $overview.RelPermalink }}">
+{{ end }}
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 </head>
 <body id="top">
@@ -95,45 +99,59 @@
 <p class="subtitle">{{ partial $t $p.name1 }}<br>{{ partial $t $p.name2 }}</p>
 <div class="facts"><div><svg class="icon"><use href="#pin"/></svg>{{ partial $t $p.location }}</div>
 <div><svg class="icon"><use href="#calendar"/></svg>{{ partial $t $p.dates }}</div></div>
-<a class="cta" href="#about">{{ partial $t (slice "Explore the symposium" "了解会议") }}<svg class="icon down"><use href="#arrow"/></svg></a>
 </div></section>
-<section class="wrap welcome" id="about">
-<div><div class="eyebrow">{{ partial $t (slice "About the symposium" "会议概况") }}</div>
+<div class="wrap overview">
+<section id="about">
 <h2>{{ partial $t $p.welcome }}</h2>
 <p>{{ partial $t $p.intro }}</p>
-<p>{{ partial $t $p.focus }}</p></div>
-<aside><h3>{{ partial $t (slice "Quick links" "快速导航") }}</h3>
-{{ range after 1 $nav }}<a href="{{ if eq (index . 0) "organization" }}{{ $org }}{{ else }}#{{ index . 0 }}{{ end }}"><svg class="icon"><use href="#{{ index . 3 }}"/></svg>{{ partial $t (slice (index . 1) (index . 2)) }}<svg class="icon next"><use href="#arrow"/></svg></a>{{ end }}
-</aside>
+<p>{{ partial $t $p.focus }}</p>
 </section>
-<div class="wrap topics">
-{{ range $i, $item := $p.topics }}<article><small>0{{ add $i 1 }}</small><div>
-<h3>{{ partial $t (first 2 $item) }}</h3><p>{{ partial $t (after 2 $item) }}</p>
-</div></article>{{ end }}</div>
-<div class="guide"><div class="wrap">
-{{ range after 1 $nav }}
-{{ $key := index . 0 }}
-<section class="row" id="{{ $key }}">
-<h2><svg class="icon"><use href="#{{ index . 3 }}"/></svg>{{ partial $t (slice (index . 1) (index . 2)) }}</h2>
-<div>
-{{ if eq $key "program" }}
+<section id="forum-topics">
+<h2>{{ partial $t (slice "Forum Topics" "论坛议题") }}</h2>
+<ul>{{ range $p.topics }}<li>{{ partial $t . }}</li>{{ end }}</ul>
+</section>
+<section id="organizers">
+<h2>{{ partial $t (slice "Organizers" "主办单位") }}</h2>
+<p><a class="primary" href="{{ $p.schoolurl }}">{{ partial $t $p.organizer }}</a></p>
+<div class="links">
+<a href="{{ $org }}">{{ partial $t (slice "Organizing committee" "组织成员") }}</a>
+<a href="/committee/">{{ partial $t (slice "Steering Committee" "指导委员会") }}</a>
+<a href="/#contact">{{ partial $t (slice "Contact GPEML" "联系 GPEML") }}</a>
+</div>
+</section>
+<div id="travel">
+<section id="venue">
+<h2>{{ partial $t (slice "Venue" "会议地点") }}</h2>
+<p><a class="primary" href="{{ $p.hotelurl }}">{{ partial $t $p.venue }}</a><br>
+{{ partial $t $p.address }}</p>
+<p class="local-address"><span lang="en"><b lang="zh-CN">{{ index $p.venue 1 }} · {{ index $p.address 1 }}</b></span><span lang="zh-CN"><b lang="en">{{ index $p.venue 0 }}</b></span></p>
+</section>
+<section id="transportation">
+<h2>{{ partial $t (slice "Transportation" "交通指南") }}</h2>
+<p>{{ partial $t $p.taxi }}</p>
+<div class="routes">
+{{ range $p.routes }}
+<div><h3>{{ partial $t (first 2 .) }}</h3><p>{{ partial $t (after 2 .) }}</p></div>
+{{ end }}
+</div>
+<p class="walk"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>{{ partial $t $p.walk }}</p>
+<p class="notice">{{ partial $t $p.notice }}</p>
+</section>
+</div>
+<div class="more">
+<details id="program">
+<summary>{{ partial $t (slice "Program & registration" "会议日程与注册") }}</summary>
 <p>{{ partial $t $p.schedule }}</p>
-<p><strong>{{ partial $t (slice "Registration" "参会注册") }}</strong> · {{ partial $t $p.registration }}</p>
+<p>{{ partial $t $p.registration }}</p>
 <div class="links"><a href="/2026/schedule2026/">{{ partial $t (slice "2026 schedule" "2026 年日程") }}</a><a href="/2026/speaker/">{{ partial $t (slice "2026 speakers" "2026 年报告人") }}</a><a href="/2025/schedule2025/">{{ partial $t (slice "2025 schedule" "2025 年日程") }}</a></div>
-{{ else if eq $key "travel" }}
-<p>{{ partial $t $p.venue }}</p>
-<dl><dt>{{ partial $t (slice "By air" "飞机") }}</dt><dd>{{ partial $t $p.air }}</dd>
-<dt>{{ partial $t (slice "By rail" "火车") }}</dt><dd>{{ partial $t $p.rail }}</dd></dl>
-{{ else if eq $key "organization" }}
-<p>{{ partial $t $p.organization }}</p>
-<div class="links"><a href="{{ $org }}">{{ partial $t (slice "View organizers" "查看组织成员") }}</a><a href="/committee/">{{ partial $t (slice "Steering Committee" "指导委员会") }}</a><a href="/#contact">{{ partial $t (slice "Contact GPEML" "联系 GPEML") }}</a></div>
-{{ else }}
+</details>
+<details id="media">
+<summary>{{ partial $t (slice "Media" "会议影像") }}</summary>
 <p>{{ partial $t $p.media }}</p>
 <div class="links"><a href="/2025/photos2025/">{{ partial $t (slice "View the 2025 gallery" "查看 2025 年相册") }}</a></div>
-{{ end }}
-</div></section>
-{{ end }}
-</div></div>
+</details>
+</div>
+</div>
 {{ end }}
 </main>
 <footer><div class="wrap">
@@ -171,20 +189,25 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target)) setMenu(false
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){setMenu(false);menu.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))setMenu(false)});
 {{ if not $isOrg }}
-const links=Array.from(nav.querySelectorAll('a'));
-const sections=links.map(a=>document.getElementById(a.hash.slice(1)||'organization'));
-function markSection(){
-  let current=links[0];
-  sections.forEach((s,i)=>{ if(s.getBoundingClientRect().top<=125) current=links[i]; });
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){
-    const selected=location.hash && links.find(a=>a.hash===location.hash);
-    current=selected && document.querySelector(selected.hash).getBoundingClientRect().top>=65 ? selected : links[links.length-1];
-  }
-  for(const link of links) if(link===current) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
+function reveal(hash){
+  const panel=document.getElementById(hash.slice(1));
+  if(panel instanceof HTMLDetailsElement) panel.open=true;
 }
+function markSection(){
+  const atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+  const panel=document.getElementById(location.hash.slice(1));
+  let active=document.getElementById('travel').getBoundingClientRect().top<=125?'#travel':'#about';
+  if(atBottom) active='#travel';
+  if(panel instanceof HTMLDetailsElement && panel.open && panel.getBoundingClientRect().top<innerHeight) active=location.hash;
+  for(const link of links) if(link.hash===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
+}
+links.forEach(a=>a.addEventListener('click',()=>reveal(a.hash)));
+document.querySelectorAll('.more details').forEach(el=>el.addEventListener('toggle',markSection));
 addEventListener('scroll',markSection,{passive:true});
-addEventListener('hashchange',markSection);
+addEventListener('hashchange',()=>{reveal(location.hash);markSection()});
 addEventListener('resize',markSection);
+reveal(location.hash);
 markSection();
 {{ end }}
 </script>
