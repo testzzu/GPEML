@@ -26,7 +26,7 @@ university = ["Northeastern University", "东北大学"]
 country = ["China", "中国"]
 profile = "https://jlding-neu.github.io/"
 photo = "Jinliang_Ding.jpg"
-alignTop = true
+aligntop = true
 
 [[params.members]]
 name = "Bing Xue"
