@@ -7,6 +7,7 @@ hideFooter = true
 showPagination = false
 ShowPostNavLinks = false
 [params]
+  hideAuthor = true
   customMenu = true
   menuItems = [
     { name = 'Home', url = '/2026',weight = 10, hasChildren = true },
