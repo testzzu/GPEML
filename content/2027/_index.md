@@ -21,6 +21,6 @@ registration = ["Details on how to register and any fees will be announced here.
 venue = ["Please wait for the dates and venue in Shenyang to be confirmed before booking travel or accommodation.", "会议计划在沈阳举办。请待会期和具体会场确认后再预订交通和住宿。"]
 air = ["Shenyang Taoxian International Airport (沈阳桃仙国际机场) serves the city.", "乘机可抵达沈阳桃仙国际机场。"]
 rail = ["Check whether your train arrives at Shenyang (沈阳站) or Shenyang North (沈阳北站). These are separate stations.", "沈阳站与沈阳北站为不同车站，请以车票所列到达站为准。"]
-organization = ["The GPEML Steering Committee oversees the symposium series. The 2027 local organizing committee will be listed here once confirmed.", "GPEML 指导委员会负责系列研讨会的统筹工作。2027 年当地组织委员会名单将在确认后公布。"]
+organization = ["Meet the people organizing GPEML 2027 in Shenyang.", "了解参与筹办 GPEML 2027 沈阳研讨会的成员。"]
 media = ["Explore the first GPEML symposium in Zhengzhou through the 2025 photo gallery. Photos from Shenyang will appear here after the event.", "可通过 2025 年会议相册回顾在郑州举行的首届研讨会。沈阳会议照片将在会后更新。"]
 +++

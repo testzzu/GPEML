@@ -143,3 +143,47 @@ footer a:last-child{margin:0;grid-area:1/2}.mobile-home{grid-column:1/-1;grid-ro
 @media(min-width:761px){.mobile-home{display:none}}
 .row:target h2{color:#955806}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Organization page */
+.org-banner{position:relative;isolation:isolate;background:#001538;color:white;overflow:hidden}
+.org-banner .art{width:auto;max-width:100%;left:auto;right:0;object-position:right 43%;mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.org-banner .wrap{padding:clamp(32px,3.2vw,55px) 0}
+.org-banner .eyebrow{color:var(--gold)}
+.org-banner h1{margin:10px 0 0;color:white;font:normal clamp(42px,4.4vw,74px)/1.12 Georgia,"Times New Roman",serif}
+.org-banner h1 span{font:inherit;letter-spacing:-.03em;color:inherit}
+.org-banner h1 span[lang=zh-CN]{font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.04em}
+.roster{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:8px 0}
+.roster li:nth-child(n+5){border-top:1px solid var(--line)}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:34px 8px 30px;height:100%;border-radius:4px}
+.person img{width:clamp(106px,9.2vw,144px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 32%;border-radius:50%;outline:1px solid #caa668;outline-offset:4px;background:#ecf2f8;transition:outline-color .2s}
+.person img.align-top{object-position:50% 0}
+.person h2{font-size:clamp(21px,1.66vw,27px);letter-spacing:-.02em;font-weight:600;margin-bottom:8px}
+.person .icon{width:15px;height:15px;vertical-align:middle;stroke-width:2;color:#926021;margin-left:5px}
+.person p{font-size:15px;line-height:1.45}
+.person p+p{color:#605439;margin-top:4px;font-size:14px}
+.person:hover,.person:focus-visible{background:#f6f9fc}
+.person:hover img{outline-color:var(--blue)}
+.person:hover h2,.person:focus-visible h2{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.org-bottom{margin:0;border-top:1px solid var(--line);padding:22px 0 30px;justify-content:center}
+@media(max-width:1050px){
+.roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roster li:nth-child(n+3){border-top:1px solid var(--line)}
+.person{padding:26px 9px}
+.org-banner .art{max-width:62%;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+}
+@media(max-width:650px){
+.org-banner .wrap{padding:34px 0}
+.org-banner h1{font-size:clamp(27px,7vw,42px)}
+.org-banner .eyebrow{font-size:10px;letter-spacing:.1em;gap:7px}
+.org-banner .eyebrow:before{width:18px}
+.org-banner .art{max-width:56%;mask-image:linear-gradient(90deg,transparent,#000 62%)}
+.roster{display:block;padding:0}
+.roster li+li{border-top:1px solid var(--line)}
+.person{flex-direction:row;text-align:left;gap:20px;padding:21px 4px}
+.person h2{font-size:20px;margin-bottom:4px}
+.person p{font-size:14px}
+.person p+p{font-size:13px;margin-top:2px}
+.person img{width:clamp(65px,19vw,96px);flex:none;outline-offset:3px}
+.org-bottom{justify-content:flex-start}
+.org-bottom a{font-size:14px}
+}
