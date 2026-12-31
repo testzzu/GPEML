@@ -57,6 +57,14 @@ profile = "https://www2.scut.edu.cn/cs/2017/0129/c22284a327657/page.htm"
 photo = "zhongjingyao.jpg"
 
 [[params.members]]
+name = "Lianbo Ma"
+university = ["Northeastern University", "东北大学"]
+country = ["China", "中国"]
+profile = "https://malianbo.github.io/"
+photo = "Lianbo_Ma.jpg"
+aligntop = true
+
+[[params.members]]
 name = "Cuie Yang"
 university = ["Northeastern University", "东北大学"]
 country = ["China", "中国"]

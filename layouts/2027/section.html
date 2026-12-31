@@ -36,6 +36,13 @@
 {{ else if $isTravel }}
 {{ $travelCSS := resources.Get "2027/travel.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $travelCSS.RelPermalink }}">
+{{ else if and $isOrg (eq (len $p.members) 9) }}
+<style>
+@media (min-width: 1051px) {
+  .roster { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .roster li:nth-child(4) { border-top: 1px solid var(--line) }
+}
+</style>
 {{ end }}
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 </head>
