@@ -9,7 +9,7 @@ description = "How to get to the Sheraton Shenyang South City Hotel from Taoxian
 titlepair = ["Transportation Guide", "交通指南"]
 instructions = ["Show this address to your driver or copy it into a ride-hailing app. Use the pickup point shown in the app.", "请向司机出示下方地址，或复制到网约车应用。网约车上车点以应用内定位为准。"]
 timing = ["Driving times exclude waiting for a car. Public transport estimates include the walk to the hotel. Allow extra time during rush hour or in bad weather.", "打车时间不含候车，公共交通预计用时包含步行到酒店的时间。早晚高峰或天气不佳时，请预留更多时间。"]
-late = ["For late arrivals, check the last train or bus before leaving the terminal. If service has ended, follow the taxi signs (出租车) or book a ride to the hotel.", "夜间抵达时，请先确认地铁或公交末班车时间。若已停运，可按“出租车”标识前往乘车点，或预约网约车直达酒店。"]
+late = ["Check routes and timetables before you travel, especially for evening arrivals. If service has ended, follow the taxi signs (出租车) or book a ride to the hotel.", "出发前请复查线路和班次，傍晚或夜间抵达时尤其要留意末班车时间。若已停运，可按“出租车”标识前往乘车点，或预约网约车直达酒店。"]
 
 [[params.journeys]]
 id = "airport"
@@ -28,7 +28,7 @@ steps = [
 id = "shenyang"
 short = ["Shenyang Station", "沈阳站"]
 origin = ["From Shenyang Railway Station (沈阳站)", "从沈阳站出发"]
-road = ["About 17 km · 30–45 min", "约 17 公里 · 30–45 分钟"]
+road = ["About 17–18 km · 30–45 min", "约 17–18 公里 · 30–45 分钟"]
 pickup = ["Head for East Square (东广场). The taxi pickup area is on level B2, on the same level as the railway exit.", "按东广场方向出站，在地下二层沿“出租车”标识前往同层上客区。"]
 mode = ["Metro · Lines 1 and 2", "地铁 1 号线换乘 2 号线"]
 duration = ["Allow 60–75 min · One transfer", "预计 60–75 分钟 · 换乘 1 次"]
@@ -55,13 +55,13 @@ steps = [
 id = "south"
 short = ["Shenyang South", "沈阳南站"]
 origin = ["From Shenyang South Railway Station (沈阳南站)", "从沈阳南站出发"]
-road = ["About 7–8 km · 15–25 min", "约 7–8 公里 · 15–25 分钟"]
+road = ["About 6–8 km · 15–25 min", "约 6–8 公里 · 15–25 分钟"]
 pickup = ["Follow the taxi signs from the railway exit to the underground taxi rank. For a ride booked by app, confirm the pickup area with your driver.", "出站后按“出租车”标识前往地下出租车乘降站。若使用网约车，请与司机确认上车区域。"]
 mode = ["Bus 108", "公交 108 路"]
 duration = ["Allow 40–60 min · Direct", "预计 40–60 分钟 · 无需换乘"]
 steps = [
   ["Follow the bus signs to Shenyang South Railway Station Bus Hub (沈阳南站公交枢纽).", "按公交指引步行至沈阳南站公交枢纽。"],
   ["Take bus 108 toward Changqingjie Quanyuan Yilu (长青街泉园一路). Get off at Lücheng Quanyuncun (绿城全运村).", "乘 108 路（长青街泉园一路方向），在绿城全运村站下车。"],
-  ["Walk about 150 m to the hotel entrance. If arriving in the evening, check the last bus before heading to the hub.", "下车后步行约 150 米即到酒店。傍晚到站时，建议先查好末班车时间再前往公交枢纽。"]
+  ["Walk about 150–200 m to the hotel entrance.", "下车后步行约 150–200 米即可到达酒店入口。"]
 ]
 +++
