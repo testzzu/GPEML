@@ -57,6 +57,14 @@ profile = "https://www2.scut.edu.cn/cs/2017/0129/c22284a327657/page.htm"
 photo = "zhongjingyao.jpg"
 
 [[params.members]]
+name = "Chaomin Luo"
+university = ["Mississippi State University", "密西西比州立大学"]
+country = ["USA", "美国"]
+profile = "https://www.ece.msstate.edu/people/faculty/chaomin-luo/"
+photo = "Chaomin_Luo.jpg"
+aligntop = true
+
+[[params.members]]
 name = "Lianbo Ma"
 university = ["Northeastern University", "东北大学"]
 country = ["China", "中国"]
@@ -70,4 +78,20 @@ university = ["Northeastern University", "东北大学"]
 country = ["China", "中国"]
 profile = "https://faculty.neu.edu.cn/yangcuie/zh_CN/index.htm"
 photo = "yangcuie.png"
+
+[[params.members]]
+name = "Yuanchao Liu"
+university = ["Northeastern University", "东北大学"]
+country = ["China", "中国"]
+profile = "https://faculty.neu.edu.cn/liuyuanchao/zh_CN/index.htm"
+photo = "Yuanchao_Liu.png"
+aligntop = true
+
+[[params.members]]
+name = "Qi Yan"
+university = ["Northeastern University", "东北大学"]
+country = ["China", "中国"]
+profile = "https://faculty.neu.edu.cn/yanqi/zh_CN/index.htm"
+photo = "Qi_Yan.png"
+aligntop = true
 +++
