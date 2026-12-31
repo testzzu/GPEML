@@ -1,6 +1,9 @@
 {{- $p := .Params -}}
 {{- $isOrg := eq .RelPermalink "/2027/organization/" -}}
-{{- $home := cond $isOrg "/2027/" "" -}}
+{{- $travel := "/2027/transportation/" -}}
+{{- $isTravel := eq .RelPermalink $travel -}}
+{{- $isOverview := not (or $isTravel $isOrg) -}}
+{{- $home := cond (not $isOverview) "/2027/" "" -}}
 {{- $org := "/2027/organization/" -}}
 {{- $css := resources.Get "2027/site.css" | minify | fingerprint -}}
 {{- $art := (resources.Get "2027/shenyang.png").Process "webp q88" -}}
@@ -8,7 +11,7 @@
 {{- $nav := slice
   (slice "about" "Overview" "会议概况" "book")
   (slice "program" "Program" "会议日程" "calendar")
-  (slice "travel" "Travel" "交通住宿" "pin")
+  (slice "travel" "Travel" "交通指南" "pin")
   (slice "organization" "Organization" "组织机构" "people")
   (slice "media" "Media" "会议影像" "photo")
 -}}
@@ -27,9 +30,12 @@
 <meta name="theme-color" content="#041939">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ if not $isOrg }}
+{{ if $isOverview }}
 {{ $overview := resources.Get "2027/overview.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $overview.RelPermalink }}">
+{{ else if $isTravel }}
+{{ $travelCSS := resources.Get "2027/travel.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $travelCSS.RelPermalink }}">
 {{ end }}
 <script>if(new URLSearchParams(location.search).get('lang')==='zh') document.documentElement.lang='zh-CN'</script>
 </head>
@@ -45,13 +51,13 @@
 <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 5a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 4 5v2"/></symbol>
 <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
 </svg>
-<a class="skip" href="{{ if $isOrg }}#members{{ else }}#about{{ end }}">{{ partial $t (slice "Skip to content" "跳至正文") }}</a>
+<a class="skip" href="{{ if $isOrg }}#members{{ else if $isTravel }}#arrival{{ else }}#about{{ end }}">{{ partial $t (slice "Skip to content" "跳至正文") }}</a>
 <header><div class="wrap bar">
-<a class="brand" href="{{ if $isOrg }}/2027/{{ else }}#top{{ end }}"><svg aria-hidden="true"><use href="#branch"/></svg>GPEML <b>2027</b></a>
+<a class="brand" href="{{ if $isOverview }}#top{{ else }}/2027/{{ end }}"><svg aria-hidden="true"><use href="#branch"/></svg>GPEML <b>2027</b></a>
 <nav id="nav" aria-label="GPEML 2027">
 {{ range $nav }}
 {{ $key := index . 0 }}
-<a href="{{ if eq $key "organization" }}{{ $org }}{{ else }}{{ $home }}#{{ $key }}{{ end }}"{{ if and $isOrg (eq $key "organization") }} aria-current="page"{{ end }}>{{ partial $t (slice (index . 1) (index . 2)) }}</a>{{ end }}
+<a href="{{ if eq $key "organization" }}{{ $org }}{{ else if eq $key "travel" }}{{ $travel }}{{ else }}{{ $home }}#{{ $key }}{{ end }}"{{ if or (and $isOrg (eq $key "organization")) (and $isTravel (eq $key "travel")) }} aria-current="page"{{ end }}>{{ partial $t (slice (index . 1) (index . 2)) }}</a>{{ end }}
 </nav>
 <div class="tools">
 <button id="language" hidden>{{ partial $t (slice "中文" "EN") }}</button>
@@ -90,6 +96,60 @@
 <a href="/#contact">{{ partial $t (slice "Contact GPEML" "联系 GPEML") }}</a>
 </div>
 </div>
+{{ else if $isTravel }}
+{{ $event := .Parent.Params }}
+<section class="org-banner" aria-labelledby="title">
+<img class="art" src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="">
+<div class="wrap">
+<div class="eyebrow">GPEML 2027 · {{ partial $t (slice "Shenyang" "沈阳") }}</div>
+<h1 id="title">{{ partial $t $p.titlepair }}</h1>
+</div>
+</section>
+<div class="wrap transport">
+<section id="arrival">
+<h2>{{ partial $t (slice "Getting to the Venue" "前往会场") }}</h2>
+<p lang="en"><a href="{{ $event.hotelurl }}">{{ index $event.venue 0 }}</a><br>{{ index $event.address 0 }}</p>
+<p>{{ partial $t $p.instructions }}</p>
+<div class="destination">
+<svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+<div id="destination" lang="zh-CN">{{ index $event.venue 1 }}<br>{{ index $event.address 1 }}</div>
+<button type="button" id="copy" hidden aria-live="polite">{{ partial $t (slice "Copy address" "复制地址") }}</button>
+</div>
+<div class="jump">
+{{ range $p.journeys }}<a href="#{{ .id }}">{{ partial $t .short }} <span aria-hidden="true">↓</span></a>{{ end }}
+</div>
+</section>
+{{ range $journey := $p.journeys }}
+<section class="journey" id="{{ .id }}">
+<h2>{{ partial $t .origin }}</h2>
+<div class="options">
+<div>
+<h3>{{ partial $t (slice "Taxi" "出租车") }}</h3>
+<p class="estimate">{{ partial $t .road }}</p>
+<p>{{ partial $t .pickup }}</p>
+</div>
+<div>
+<h3>{{ partial $t .mode }}</h3>
+<p class="estimate">{{ partial $t .duration }}</p>
+<ol>
+{{ range .steps }}<li>{{ partial $t . }}</li>{{ end }}
+{{ if ne .id "south" }}<li>{{ partial $t $event.walk }}</li>{{ end }}
+</ol>
+</div>
+</div>
+</section>
+{{ end }}
+<section class="tips">
+<h2>{{ partial $t (slice "Planning your trip" "出行提示") }}</h2>
+<p>{{ partial $t $p.timing }}</p>
+<p>{{ partial $t $p.late }}</p>
+<div class="links">
+<a href="https://www.symtc.com/">{{ partial $t (slice "Shenyang Metro" "沈阳地铁官网") }}</a>
+<a href="https://www.gaode.com/ssr/subway/shenyang-2101">{{ partial $t (slice "Metro map" "地铁线路图") }}</a>
+<a href="/2027/">{{ partial $t (slice "GPEML 2027 home" "2027 会议首页") }}</a>
+</div>
+</section>
+</div>
 {{ else }}
 <section class="hero" aria-labelledby="title">
 <img class="art" src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" fetchpriority="high">
@@ -112,7 +172,8 @@
 </section>
 <section id="organizers">
 <h2>{{ partial $t (slice "Organizers" "主办单位") }}</h2>
-<p><a class="primary" href="{{ $p.schoolurl }}">{{ partial $t $p.organizer }}</a></p>
+<p><a class="primary" href="{{ $p.schoolurl }}">{{ partial $t $p.organizer }}</a><br>
+<a class="primary" href="{{ $p.societyurl }}">{{ $p.society }}</a></p>
 <div class="links">
 <a href="{{ $org }}">{{ partial $t (slice "Organizing committee" "组织成员") }}</a>
 <a href="/committee/">{{ partial $t (slice "Steering Committee" "指导委员会") }}</a>
@@ -128,6 +189,7 @@
 </section>
 <section id="transportation">
 <h2>{{ partial $t (slice "Transportation" "交通指南") }}</h2>
+<p><a class="primary" href="{{ $travel }}">{{ partial $t (slice "Detailed transportation guide" "查看详细交通指南") }} →</a></p>
 <p>{{ partial $t $p.taxi }}</p>
 <div class="routes">
 {{ range $p.routes }}
@@ -188,17 +250,15 @@ menu.onclick=()=>setMenu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target)) setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){setMenu(false);menu.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))setMenu(false)});
-{{ if not $isOrg }}
+{{ if $isOverview }}
 const links=Array.from(nav.querySelectorAll('a[href^="#"]'));
 function reveal(hash){
   const panel=document.getElementById(hash.slice(1));
   if(panel instanceof HTMLDetailsElement) panel.open=true;
 }
 function markSection(){
-  const atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
   const panel=document.getElementById(location.hash.slice(1));
-  let active=document.getElementById('travel').getBoundingClientRect().top<=125?'#travel':'#about';
-  if(atBottom) active='#travel';
+  let active='#about';
   if(panel instanceof HTMLDetailsElement && panel.open && panel.getBoundingClientRect().top<innerHeight) active=location.hash;
   for(const link of links) if(link.hash===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
 }
@@ -209,6 +269,24 @@ addEventListener('hashchange',()=>{reveal(location.hash);markSection()});
 addEventListener('resize',markSection);
 reveal(location.hash);
 markSection();
+{{ else if $isTravel }}
+const copy=document.getElementById('copy'), destination=document.getElementById('destination');
+if(navigator.clipboard){
+  copy.hidden=false;
+  const label=copy.innerHTML;
+  let revert;
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(destination.innerText.replace(/\s+/g,' '));
+      copy.textContent=root.lang==='en'?'Copied':'已复制';
+    }catch{
+      getSelection().selectAllChildren(destination);
+      copy.textContent=root.lang==='en'?'Copy selected text':'请手动复制选中内容';
+    }
+    clearTimeout(revert);
+    revert=setTimeout(()=>copy.innerHTML=label,2300);
+  };
+}
 {{ end }}
 </script>
 </body></html>

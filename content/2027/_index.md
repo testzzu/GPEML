@@ -22,6 +22,8 @@ topics = [
   ["Applications of GP and EML in healthcare, finance and other industries", "遗传编程与进化机器学习在医疗、金融等行业的应用"]
 ]
 organizer = ["School of Future Technology, Northeastern University", "东北大学未来技术学院"]
+society = "IEEE Computational Intelligence Society"
+societyurl = "https://cis.ieee.org/"
 schoolurl = "https://sft.neu.edu.cn/"
 venue = ["Sheraton Shenyang South City Hotel", "沈阳新都绿城喜来登酒店"]
 hotelurl = "https://www.marriott.com/en-us/hotels/shesi-sheraton-shenyang-south-city-hotel/overview/"
